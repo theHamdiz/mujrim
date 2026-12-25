@@ -117,6 +117,7 @@ just bench
 ## Support
 
 - [Ko-fi](https://ko-fi.com/thehamdiz)
+- [Patreon](https://patreon.com/theHamdiz)
 - [contact@hamdiz.me](mailto:contact@hamdiz.me)
 
 ## License
