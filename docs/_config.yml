@@ -1,0 +1,29 @@
+# The website, https://mujrim.cc/, as GitHub Pages builds it from this folder.
+# index.html is copied as it is. Each guide is Markdown in the layout under _layouts, and has its
+# title and description here: front matter would show as a table above the guide on GitHub.
+title: Mujrim
+url: https://mujrim.cc
+baseurl: ""
+lang: en
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: guide }
+  - scope: { path: install.md }
+    values: { title: Install, heading: "Install Mujrim", description: "How to install, update and remove Mujrim on Windows, macOS, Linux and FreeBSD." }
+  - scope: { path: faq.md }
+    values: { title: Questions, heading: "Questions about Mujrim", description: "What Mujrim costs, what works offline, where your games stay, which engines it has, and what the signs mean.", questions: true }
+  - scope: { path: lichess.md }
+    values: { title: Lichess, heading: "Play on Lichess", description: "Play on Lichess with your own account from Mujrim, and run bots with any chess engine." }
+  - scope: { path: courses.md }
+    values: { title: Courses, heading: "Write chess courses", description: "Write a chess course with lessons, exercises and puzzles, and give it to one student in a file that only they can open." }
+  - scope: { path: engines.md }
+    values: { title: Engines, heading: "The chess engines of Mujrim", description: "The eight chess engines of Mujrim, how Ateed works, and how it does against Stockfish, Reckless and others." }
+  - scope: { path: automation.md }
+    values: { title: Automation, heading: "Automate Mujrim", description: "Everything in Mujrim Hub is a command that takes JSON and answers with JSON." }
+  - scope: { path: building.md }
+    values: { title: Building, heading: "Build Mujrim from the source", description: "Build Mujrim and its engines from the source, and run the checks." }
+  - scope: { path: training.md }
+    values: { title: Training, heading: "Train the Ateed network", description: "Train the chess network of Ateed on your own graphics card." }
+
+guides: [install.md, faq.md, lichess.md, courses.md, engines.md, automation.md, building.md, training.md]

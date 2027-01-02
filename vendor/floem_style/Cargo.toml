@@ -1,0 +1,29 @@
+[package]
+edition = "2024"
+rust-version = "1.96"
+name = "floem_style"
+version = "0.3.0"
+publish = false
+description = "The style engine of Floem 0.3.0, changed to restyle the children of a view only when a value they inherit differs"
+license = "MIT"
+repository = "https://github.com/lapce/floem"
+
+[dependencies]
+bitflags = "2.9"
+floem_reactive = "0.3.0"
+parley = { version = "0.14.0", features = ["bytemuck"] }
+paste = "1.0"
+peniko = { version = "0.6.0", features = ["serde"] }
+rustc-hash = "2.1"
+smallvec = "1.15"
+taffy = { version = "0.16.1", features = ["grid"] }
+unic-langid = { version = "0.9", optional = true }
+
+[features]
+localization = ["dep:unic-langid"]
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

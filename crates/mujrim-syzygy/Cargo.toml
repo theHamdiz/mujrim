@@ -1,0 +1,16 @@
+[package]
+name = "mujrim-syzygy"
+version = "1.0.0"
+edition = "2024"
+build = "build.rs"
+description = "Syzygy endgame tables for Mujrim's engines"
+license = "MIT"
+
+[dependencies]
+position = { package = "mujrim-position", path = "../mujrim-position" }
+
+[build-dependencies]
+cc = "1.17"
+
+[lints]
+workspace = true

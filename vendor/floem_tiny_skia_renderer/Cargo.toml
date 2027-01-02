@@ -1,0 +1,49 @@
+[package]
+edition = "2024"
+rust-version = "1.96"
+name = "floem_tiny_skia_renderer"
+version = "0.3.0"
+publish = false
+description = "The renderer of Floem 0.3.0 that draws with the processor, on the newest drawing crates"
+license = "MIT"
+repository = "https://github.com/lapce/floem"
+
+[lib]
+name = "floem_tiny_skia_renderer"
+path = "src/lib.rs"
+
+[dependencies.anyhow]
+version = "1.0"
+
+[dependencies.floem_renderer]
+version = "0.3.0"
+
+[dependencies.peniko]
+version = "0.6.0"
+features = ["serde"]
+
+[dependencies.raw-window-handle]
+version = "0.6.0"
+
+[dependencies.resvg]
+version = "0.51"
+default-features = false
+features = ["text"]
+
+[dependencies.rustc-hash]
+version = "2.1"
+
+# Without "kms", which draws on a screen that has no desktop.
+[dependencies.softbuffer]
+version = "0.4.8"
+default-features = false
+features = ["wayland", "wayland-dlopen", "x11", "x11-dlopen"]
+
+[dependencies.swash]
+version = "0.2.11"
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

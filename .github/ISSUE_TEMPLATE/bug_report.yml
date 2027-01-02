@@ -1,0 +1,119 @@
+name: Something is broken
+description: The app, an engine or the installer does something wrong.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+type: bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A wrong move, a crash or a loss on time of an engine has [a form of its own](https://github.com/theHamdiz/mujrim/issues/new?template=engine.yml).
+        Security holes are reported [privately](https://github.com/theHamdiz/mujrim/security/advisories/new).
+  - type: textarea
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: In a sentence or two.
+      placeholder: The review of a game stops at move 12.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: Step by step. A game as PGN or a position as FEN helps a lot.
+      placeholder: |
+        1. Open Review and choose the game below
+        2. Press "Review this game"
+        3. Wait until move 12
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Messages on the screen word for word.
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Home or the first start
+        - Play
+        - Lichess
+        - Analysis
+        - Review
+        - Puzzles, endings or studies
+        - Repertoire or openings
+        - Opponents
+        - Tournaments
+        - Develop
+        - Music or sounds
+        - Options or look
+        - Installer or updater
+        - Command line
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where is your Mujrim from?
+      options:
+        - The install script
+        - A file from the releases
+        - Built from source
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Mujrim
+      description: It stands on the page About.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: The system and its version, the processor, and the desktop on Linux.
+      placeholder: Windows 11, Ryzen 5 5600
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Pictures, messages, games
+      description: Paste or drop anything that helps. Take out what is private.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

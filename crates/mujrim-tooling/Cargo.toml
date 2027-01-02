@@ -1,0 +1,23 @@
+[package]
+name = "mujrim-tooling"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Trait-based developer tooling for Mujrim recipes"
+license = "MIT"
+
+[[bin]]
+name = "mujrim-tooling"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true, features = ["derive"] }
+mujrim-protocols = { path = "../mujrim-protocols" }
+mujrim-updater = { path = "../mujrim-updater" }
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+position = { package = "mujrim-position", path = "../mujrim-position" }
+
+[lints]
+workspace = true

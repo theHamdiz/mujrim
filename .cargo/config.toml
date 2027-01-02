@@ -1,0 +1,8 @@
+[build]
+# A warning from any crate built here stops the build, whatever started it.
+warnings = "deny"
+
+[env]
+# Build the bundled AWS-LC. Linking a system copy fails when OpenSSL's libcrypto
+# is found first, and ties release binaries to the build machine.
+AWS_LC_SYS_USE_SYSTEM = "0"

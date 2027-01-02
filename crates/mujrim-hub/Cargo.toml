@@ -1,0 +1,71 @@
+[package]
+name = "mujrim-hub"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Floem GUI for the Mujrim chess engine"
+license = "MIT"
+
+[features]
+default = ["floem-ui", "book"]
+book = []
+floem-ui = []
+
+[[bin]]
+name = "mujrim-hub"
+path = "src/main.rs"
+
+[dependencies]
+floem = { version = "0.3.0", default-features = false, features = ["vger"] }
+# Same releases as floem uses, so none is compiled twice.
+floem_renderer = { version = "0.3", default-features = false }
+resvg = { version = "0.51", default-features = false }
+usvg = { version = "0.51", default-features = false, features = ["text"] }
+types = { package = "mujrim-types", path = "../mujrim-types" }
+rfd = "0.18"
+image.workspace = true
+rand.workspace = true
+rodio = { version = "0.23", default-features = false, features = ["playback", "mp3", "symphonia-aac"] }
+gif = "0.14.2"
+# Puts pictures and files on the clipboard, which the text clipboard of floem cannot.
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
+reqwest.workspace = true
+qrcodegen = "1.8"
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+dirs.workspace = true
+updater = { package = "mujrim-updater", path = "../mujrim-updater" }
+mujrim-protocols = { path = "../mujrim-protocols" }
+mujrim-ics = { path = "../mujrim-ics" }
+mujrim-lichess = { path = "../mujrim-lichess" }
+mujrim-gpu = { path = "../mujrim-gpu" }
+mujrim-locker = { path = "../mujrim-locker" }
+mujrim-study = { path = "../mujrim-study" }
+mujrim-benchmarker = { path = "../mujrim-benchmarker", default-features = false }
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+xcap = "0.11"
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSImage", "NSResponder", "NSRunningApplication", "NSSharingService", "NSView", "NSWindow", "objc2-core-foundation"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSData", "NSGeometry", "NSString", "NSURL", "objc2-core-foundation"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foundation", "Storage_Streams", "Win32_System_SystemInformation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell"] }
+windows-collections = "0.3"
+
+[dev-dependencies]
+# The stations of the tests send WAV, which the app itself does not read.
+rodio = { version = "0.23", default-features = false, features = ["wav"] }
+mujrim-ics = { path = "../mujrim-ics", features = ["test-server"] }
+mujrim-lichess = { path = "../mujrim-lichess", features = ["test-server"] }
+# Reads the codes that qrcodegen draws.
+rqrr = { version = "0.12", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

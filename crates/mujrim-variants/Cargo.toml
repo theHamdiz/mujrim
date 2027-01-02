@@ -1,0 +1,15 @@
+[package]
+name = "mujrim-variants"
+version = "1.0.0"
+edition = "2024"
+description = "Rules of the chess variants that Mujrim plays"
+license = "MIT"
+
+[lib]
+name = "variants"
+
+[dependencies]
+position = { package = "mujrim-position", path = "../mujrim-position" }
+
+[lints]
+workspace = true

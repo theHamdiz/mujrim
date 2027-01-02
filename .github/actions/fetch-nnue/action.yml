@@ -1,0 +1,19 @@
+name: Fetch NNUE
+description: Restore or download the networks that engines and tests embed.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          networks/nn-*.nnue
+          networks/reckless_v60.nnue
+          networks/viri_default.nnue.zst
+          networks/net87perm.bin
+          networks/0178r.bin
+        key: nnue-${{ hashFiles('scripts/fetch-networks.sh') }}
+
+    - name: Download missing networks
+      shell: bash
+      run: scripts/fetch-networks.sh

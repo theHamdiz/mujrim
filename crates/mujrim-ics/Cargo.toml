@@ -1,0 +1,21 @@
+[package]
+name = "mujrim-ics"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "A client for chess servers that speak like the Free Internet Chess Server"
+license = "MIT"
+
+[lib]
+name = "mujrim_ics"
+path = "src/lib.rs"
+
+[features]
+# A small chess server on this computer, for the tests of other crates.
+test-server = []
+
+[dependencies]
+types = { package = "mujrim-types", path = "../mujrim-types" }
+
+[lints]
+workspace = true

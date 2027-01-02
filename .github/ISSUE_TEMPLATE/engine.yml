@@ -1,0 +1,95 @@
+name: An engine misbehaves
+description: A crash, an illegal move, a loss on time, or a position it gets wrong.
+title: "[Engine]: "
+labels: ["engine", "needs-triage"]
+body:
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Which engine?
+      options:
+        - mujrim-ateed
+        - mujrim-hce
+        - mujrim-v60
+        - mujrim-sf
+        - mujrim-obs
+        - mujrim-plenty
+        - mujrim-viri
+        - mujrim-ak
+        - A bot that plays like a person
+        - An engine of somebody else, in Mujrim
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of fault?
+      options:
+        - It crashed or stopped answering
+        - It played an illegal move
+        - It lost on time
+        - It judges a position wrongly
+        - It is slower than it should be
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does it do wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: position
+    attributes:
+      label: The position or the game
+      description: FEN, PGN, or the UCI commands you sent. The moves before it matter too.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings
+      description: Threads, memory, and the time or depth it had.
+      placeholder: 4 threads, 1024 MB, 3 minutes and 2 seconds a move
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which build?
+      description: The app shows it under Develop → Engines, and `mujrim-ateed build` prints it.
+      options:
+        - I do not know
+        - portable
+        - avx2
+        - avx512
+        - dotprod (ARM)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Mujrim
+      description: It stands on the page About.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: The system and its version, and the processor if you know it.
+      placeholder: Windows 11, Ryzen 5 5600
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

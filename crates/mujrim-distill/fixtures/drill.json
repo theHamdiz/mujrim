@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "student": "gendata/ateed/stage-3/checkpoint-000600",
+    "teachers": ["/engines/stockfish", "/engines/reckless"],
+    "judge": null,
+    "stranger": "/engines/obsidian",
+    "seed": 1,
+    "games": 20000,
+    "play_nodes": 5000,
+    "judge_nodes": 20000,
+    "share": 0.125,
+    "uses": 4.0,
+    "rate": 0.0625,
+    "match_games": 20000,
+    "match_nodes": 20000,
+    "wanted_elo": 3.0,
+    "stranger_games": 2000
+  },
+  "status": {
+    "step": "duel",
+    "done": 3000,
+    "total": 20000,
+    "score": { "games": 3000, "results": [700, 1700, 600], "elo": 11.5, "low": 2.5, "high": 20.5 }
+  },
+  "findings": {
+    "lessons": 23612,
+    "exam": 4544,
+    "scores": [[138.5, 400], [90.0, 200]],
+    "wrong": 0.0625,
+    "lost": 1.25,
+    "spots": [
+      { "topic": "Full boards", "positions": 10991, "wrong": 0.0625, "lost": 1.75 },
+      { "topic": "Rook endings", "positions": 4062, "wrong": 0.03125, "lost": 0.5 }
+    ]
+  },
+  "exam": { "data": [0.0055, 0.0054], "games": [0.01, 0.0095] },
+  "verdict": {
+    "accepted": true,
+    "reason": null,
+    "network": "gendata/drills/first/training/checkpoint-000004/ateed.nnue",
+    "exam": { "data": [0.0055, 0.0054], "games": [0.01, 0.0095] },
+    "duel": { "games": 6000, "results": [1400, 3400, 1200], "elo": 11.5, "low": 4.5, "high": 18.5 },
+    "stranger": [
+      { "games": 2000, "results": [500, 1000, 500], "elo": 0.0, "low": -11.0, "high": 11.0 },
+      { "games": 2000, "results": [520, 1000, 480], "elo": 7.0, "low": -4.0, "high": 18.0 }
+    ]
+  }
+}

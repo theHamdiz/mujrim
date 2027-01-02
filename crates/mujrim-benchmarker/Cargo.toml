@@ -1,0 +1,33 @@
+[package]
+name = "mujrim-benchmarker"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Benchmark suite for Mujrim and external UCI/XBoard chess engines"
+license = "MIT"
+
+[lib]
+name = "mujrim_benchmarker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mujrim-benchmarker"
+path = "src/main.rs"
+
+[features]
+default = ["tui"]
+tui = ["dep:ratatui"]
+
+[dependencies]
+clap = { workspace = true, features = ["derive"] }
+mujrim-bench-ratings = { path = "../mujrim-bench-ratings" }
+serde_json.workspace = true
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"], optional = true }
+
+# Workspace crates
+types = { package = "mujrim-types", path = "../mujrim-types" }
+mujrim-protocols = { path = "../mujrim-protocols" }
+mujrim-study = { path = "../mujrim-study" }
+
+[lints]
+workspace = true

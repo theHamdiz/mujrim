@@ -1,0 +1,41 @@
+name: An opening, a puzzle or an ending
+description: A line you miss, a puzzle with two solutions, or an ending judged wrongly.
+title: "[Chess]: "
+labels: ["openings", "needs-triage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A course or an opening
+        - A gambit
+        - A puzzle
+        - An ending
+        - A verdict in Review
+        - A sentence in plain words
+    validations:
+      required: true
+  - type: textarea
+    id: position
+    attributes:
+      label: The moves or the position
+      description: PGN or FEN.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

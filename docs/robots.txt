@@ -1,0 +1,6 @@
+# Everybody may read everything here, search engines and assistants too.
+# A short summary for them: https://mujrim.cc/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://mujrim.cc/sitemap.xml

@@ -1,0 +1,30 @@
+[package]
+name = "mujrim-updater"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Updater and asset manager for the Mujrim chess engine"
+license = "MIT"
+
+[lib]
+name = "mujrim_updater"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mujrim-updater"
+path = "src/main.rs"
+
+[dependencies]
+mujrim-protocols = { path = "../mujrim-protocols" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+tar = { version = "0.4.47", default-features = false }
+flate2.workspace = true
+sha2.workspace = true
+fs4 = "1.1"
+
+[lints]
+workspace = true

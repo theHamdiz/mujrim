@@ -1,0 +1,35 @@
+[package]
+name = "mujrim-distill"
+version = "1.0.0"
+edition = "2024"
+description = "Trains the Ateed network on positions scored by a stronger teacher"
+license = "MIT"
+
+[[bin]]
+name = "mujrim-distill"
+path = "src/main.rs"
+
+[features]
+default = []
+# Training needs one of these. Without them everything else still works.
+rocm = ["bullet-trainer/rocm"]
+cuda = ["bullet-trainer/cuda"]
+
+[dependencies]
+adapter = { package = "mujrim-adapter", path = "../mujrim-adapter" }
+ateed = { package = "mujrim-ateed", path = "../mujrim-ateed" }
+bullet-compiler = { git = "https://github.com/jw1912/bullet", rev = "70eebb8db94f873a35cfe9e6b617cece8a3ea2ec" }
+bullet-gpu = { git = "https://github.com/jw1912/bullet", rev = "70eebb8db94f873a35cfe9e6b617cece8a3ea2ec" }
+bullet-trainer = { git = "https://github.com/jw1912/bullet", rev = "70eebb8db94f873a35cfe9e6b617cece8a3ea2ec" }
+clap.workspace = true
+ctrlc = { version = "3.5.4", features = ["termination"] }
+hce = { package = "mujrim-hce", path = "../mujrim-hce" }
+mujrim-benchmarker = { path = "../mujrim-benchmarker", default-features = false }
+mujrim-protocols = { path = "../mujrim-protocols" }
+position = { package = "mujrim-position", path = "../mujrim-position" }
+serde.workspace = true
+serde_json.workspace = true
+updater = { package = "mujrim-updater", path = "../mujrim-updater" }
+
+[lints]
+workspace = true

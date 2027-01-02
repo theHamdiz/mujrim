@@ -1,0 +1,30 @@
+[package]
+name = "mujrim-reckless"
+version = "1.0.0"
+edition = "2024"
+description = "Mujrim's own search and evaluation for the Reckless network"
+license = "MIT"
+
+[[bin]]
+name = "mujrim-v60"
+path = "src/main.rs"
+
+[[bin]]
+name = "tune-rk"
+path = "src/bin/tune.rs"
+required-features = ["tune"]
+
+[features]
+default = []
+# Puts the network into the binary instead of reading it from disk.
+embedded-network = []
+# Lets the tuner change the search constants.
+tune = ["dep:tuner"]
+
+[dependencies]
+adapter = { package = "mujrim-adapter", path = "../mujrim-adapter" }
+position = { package = "mujrim-position", path = "../mujrim-position" }
+tuner = { package = "mujrim-tuner", path = "../mujrim-tuner", optional = true }
+
+[lints]
+workspace = true

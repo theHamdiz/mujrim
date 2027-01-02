@@ -1,0 +1,63 @@
+# Build artifacts
+/target
+/target-*
+**/target
+rust_out
+
+# IDE / editor
+.idea/
+.vscode/
+.venv/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*Icon
+Icon*
+Icon
+!**/icons.rs
+
+# Debug
+*.pdb
+.cargo/*
+!.cargo/config.toml
+
+# PGO data
+/tmp/mujrim-pgo/
+
+# Syzygy tablebases (downloaded at runtime)
+syzygy/
+
+# NNUE networks: our own and the small one of Akimbo are tracked, scripts/fetch-networks.sh
+# downloads the others
+/nnue/*
+!/nnue/ateed.nnue
+/networks/*
+!/networks/ak_default.bin
+
+*.pb.gz
+*.pb.gz.part
+crates/mujrim-hub/target/*
+
+# Dist trees (built locally; do not commit binaries)
+/dist/
+
+# Ateed self-play dumps
+/gendata/
+
+# Local scratch / downloaded third-party engine trees
+.tmp*/
+.tmp-*
+.tmp*
+
+# Engines of other authors
+/engines/
+
+# Local Windows cross SDK cache (cargo-xwin / packaging helpers)
+.xwin-cache/
+
+# Python bytecode
+__pycache__/

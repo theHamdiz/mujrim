@@ -1,0 +1,64 @@
+name: An idea
+description: Something Mujrim cannot do yet.
+title: "[Idea]: "
+labels: ["enhancement", "needs-triage"]
+type: feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Begin with what you miss, not with how it should look.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How could it work?
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Play
+        - Analysis
+        - Review
+        - Puzzles, endings or studies
+        - Repertoire or openings
+        - Opponents
+        - Tournaments
+        - Options or look
+        - Installer or updater
+        - Command line
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: others
+    attributes:
+      label: How do others do it?
+      description: Another program or website that has it.
+    validations:
+      required: false
+  - type: dropdown
+    id: help
+    attributes:
+      label: Do you want to build it?
+      options:
+        - "No"
+        - Yes, if somebody shows me where
+        - Yes
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

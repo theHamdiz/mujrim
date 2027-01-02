@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.heading }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="text/plain" title="All guides in one file" href="{{ '/llms-full.txt' | relative_url }}">{% endif %}
+<link rel="icon" href="{{ '/site/icon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/site/icon.png' | relative_url }}">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mujrim">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.heading }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{% if page.url == '/404.html' %}{{ '/site/share.jpg' | absolute_url }}{% else %}{{ page.url | replace: '.html', '.jpg' | prepend: '/site/cards' | absolute_url }}{% endif %}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{{ page.heading }}: {{ page.description }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{ '/site/style.css' | relative_url }}">
+{% if page.url != '/404.html' %}<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":{{ page.heading | jsonify }},"description":{{ page.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"image":{{ page.url | replace: '.html', '.jpg' | prepend: '/site/cards' | absolute_url | jsonify }},"inLanguage":"en","isPartOf":{"@id":"{{ '/' | absolute_url }}#website"},"author":{"@id":"{{ '/' | absolute_url }}#author"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Mujrim","item":{{ '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ page.heading | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}
+]}
+</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/site/logo.webp' | relative_url }}" alt="" width="38" height="38">Mujrim</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#review">Review</a>
+      <a href="{{ '/' | relative_url }}#repertoire">Repertoire</a>
+      <a href="{{ '/' | relative_url }}#engines">Engines</a>
+      <a href="{{ '/install.html' | relative_url }}">Guides</a>
+      <a href="https://github.com/theHamdiz/mujrim">GitHub</a>
+    </nav>
+    <a class="key small" href="{{ '/' | relative_url }}#install">Get Mujrim</a>
+  </div>
+</header>
+<div class="wrap guide">
+  <aside>
+    <nav aria-label="Guides">
+      {% for path in site.guides %}{% assign guide = site.pages | where: "path", path | first %}<a href="{{ guide.url | relative_url }}"{% if guide.url == page.url %} aria-current="page"{% endif %}>{{ guide.title }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main id="main" class="prose">
+{{ content }}
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <p><a href="{{ '/' | relative_url }}">Front page</a></p>
+    <p><a href="https://github.com/theHamdiz/mujrim">Mujrim on GitHub</a></p>
+  </div>
+</footer>
+{%- if page.questions %}
+{%- comment %} Every heading of this page is a question, and what follows it the answer. {% endcomment %}
+{%- assign sections = content | split: '<h2 id=' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for section in sections offset: 1 -%}
+{%- assign halves = section | split: '</h2>' -%}
+{%- assign question = halves[0] | split: '">' | last | strip_html -%}
+{%- assign answer = halves[1] | strip_html | normalize_whitespace | strip -%}
+{"@type":"Question","name":{{ question | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ answer | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}
+</script>
+{%- endif %}
+</body>
+</html>

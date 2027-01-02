@@ -1,0 +1,28 @@
+[package]
+name = "mujrim-hce"
+version = "1.0.0"
+edition = "2024"
+description = "Mujrim's engine without a network: an evaluation by hand-written rules"
+license = "MIT"
+
+[[bin]]
+name = "mujrim-hce"
+path = "src/main.rs"
+
+[[bin]]
+name = "tune-hce"
+path = "src/bin/tune.rs"
+required-features = ["tune"]
+
+[features]
+default = []
+# Lets the tuner change the search constants.
+tune = ["dep:tuner"]
+
+[dependencies]
+adapter = { package = "mujrim-adapter", path = "../mujrim-adapter" }
+position = { package = "mujrim-position", path = "../mujrim-position" }
+tuner = { package = "mujrim-tuner", path = "../mujrim-tuner", optional = true }
+
+[lints]
+workspace = true

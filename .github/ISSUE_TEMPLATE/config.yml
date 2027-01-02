@@ -1,0 +1,20 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A question
+    url: https://github.com/theHamdiz/mujrim/discussions/categories/q-a
+    about: Ask how something works, or what others do.
+  - name: Guides
+    url: https://mujrim.cc/install.html
+    about: Installing, the engines, automation, building and training.
+  - name: How to change something yourself
+    url: https://github.com/theHamdiz/mujrim/blob/main/CONTRIBUTING.md
+    about: Checks for every change, and the matches that a change of an engine needs.
+  - name: A security hole
+    url: https://github.com/theHamdiz/mujrim/security/advisories/new
+    about: Report it privately, never in an issue.
+  - name: Support Mujrim on Ko-fi
+    url: https://ko-fi.com/thehamdiz
+    about: Once or every month.
+  - name: Support Mujrim on Patreon
+    url: https://www.patreon.com/cw/theHamdiz
+    about: As a member.

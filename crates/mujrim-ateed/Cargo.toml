@@ -1,0 +1,31 @@
+[package]
+name = "mujrim-ateed"
+version = "1.0.0"
+edition = "2024"
+description = "The Ateed network and the engine built around it"
+license = "MIT"
+
+[[bin]]
+name = "mujrim-ateed"
+path = "src/main.rs"
+
+[[bin]]
+name = "tune-at"
+path = "src/bin/tune.rs"
+required-features = ["tune"]
+
+[features]
+default = []
+# Puts nnue/ateed.nnue into the program, as in every package.
+embedded-network = []
+# Lets the tuner change the search constants.
+tune = ["dep:tuner"]
+
+[dependencies]
+adapter = { package = "mujrim-adapter", path = "../mujrim-adapter" }
+position = { package = "mujrim-position", path = "../mujrim-position" }
+variants = { package = "mujrim-variants", path = "../mujrim-variants" }
+tuner = { package = "mujrim-tuner", path = "../mujrim-tuner", optional = true }
+
+[lints]
+workspace = true

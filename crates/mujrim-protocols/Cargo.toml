@@ -1,0 +1,19 @@
+[package]
+name = "mujrim-protocols"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Trait-based UCI/XBoard protocol clients for external chess engines"
+license = "MIT"
+
+[lib]
+name = "mujrim_protocols"
+path = "src/lib.rs"
+
+[dependencies]
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[lints]
+workspace = true

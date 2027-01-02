@@ -1,0 +1,28 @@
+name: A guide or a lesson is wrong
+description: Something is missing, wrong or hard to understand in the guides or in the app.
+title: "[Text]: "
+labels: ["documentation", "needs-triage"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where?
+      description: The address of the page, the file, or the screen in the app.
+      placeholder: docs/install.md
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what would be right?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

@@ -1,0 +1,26 @@
+name: Working together
+description: A package for a system, an event, research, a stream, a lesson.
+title: "[Together]: "
+labels: ["collaboration", "needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you have in mind?
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you need from us?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

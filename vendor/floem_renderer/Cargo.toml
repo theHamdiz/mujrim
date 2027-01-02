@@ -1,0 +1,56 @@
+[package]
+edition = "2024"
+rust-version = "1.96"
+name = "floem_renderer"
+version = "0.3.0"
+publish = false
+description = "What the renderers of Floem 0.3.0 share, on the newest drawing crates"
+license = "MIT"
+repository = "https://github.com/lapce/floem"
+
+[lib]
+name = "floem_renderer"
+path = "src/lib.rs"
+
+[features]
+crossbeam = ["dep:crossbeam"]
+
+[dependencies.crossbeam]
+version = "0.8"
+optional = true
+
+[dependencies.floem_style]
+version = "0.3.0"
+
+[dependencies.fontique]
+version = "0.14.0"
+
+[dependencies.futures]
+version = "0.3.32"
+
+[dependencies.parley]
+version = "0.14.0"
+features = ["bytemuck"]
+
+[dependencies.peniko]
+version = "0.6.0"
+features = ["serde"]
+
+[dependencies.resvg]
+version = "0.51"
+default-features = false
+features = ["text"]
+
+[dependencies.wgpu]
+version = "31.0"
+default-features = false
+features = ["std", "dx12", "gles", "metal", "vulkan", "wgsl"]
+
+[dependencies.winit]
+version = "=0.31.0-beta.5"
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

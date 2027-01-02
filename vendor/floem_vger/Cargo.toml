@@ -1,0 +1,25 @@
+[package]
+edition = "2024"
+rust-version = "1.96"
+name = "floem-vger"
+version = "0.4.0"
+publish = false
+description = "The vector graphics library of Floem's renderer 0.4.0, changed to fade coloured pictures"
+license = "MIT"
+repository = "https://github.com/lapce/floem"
+
+[lib]
+name = "floem_vger_rs"
+path = "src/lib.rs"
+
+[dependencies]
+euclid = "0.22"
+linebender_resource_handle = "0.1"
+rect_packer = "0.2"
+wgpu = { version = "31.0", default-features = false, features = ["std", "dx12", "gles", "metal", "vulkan", "wgsl"] }
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

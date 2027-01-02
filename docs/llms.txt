@@ -1,0 +1,39 @@
+# Mujrim
+
+> Mujrim Hub is a free chess app for Windows, macOS and Linux, written in Rust. Mujrim is the project it belongs to. People play, solve puzzles, learn openings and endings, review their games in plain words and prepare for opponents with it. It brings chess engines of its own, among them Ateed with a network trained for the project. It works offline and needs no account.
+
+Key facts:
+
+- Price: free, without ads. The code is under the MIT license.
+- Names: the app is called Mujrim Hub, and its program `mujrim-hub`. The engines are programs of their own.
+- Systems: the app runs on Windows, macOS and Linux, on x86-64 and ARM64. The engines alone also run on FreeBSD, 32-bit Windows, and Linux on ARMv6, ARMv7, RISC-V, LoongArch and POWER.
+- State: the first release is being prepared. Until then Mujrim is built from the source.
+- Games: chess, Chess960, Crazyhouse, King of the Hill, Three-check, Antichess, Atomic, Horde and Racing Kings.
+- Opponents: type a name from Lichess or Chess.com, and Mujrim reads the public games of that player and says which openings they lose and which mistakes they repeat. With your own name it turns your mistakes into puzzles.
+- Review: every move gets a verdict from any UCI engine, an explanation in plain words, and the principle that a weak move broke. Great moves are Alpha (the only good move), Sigma (a sacrifice that works, a hard defence, a trade at the right moment) and Omega (the only way to win, by a sacrifice or zugzwang).
+- Repertoire: seventeen opening courses, more than 600 gambits, every named opening, and results from rated games on Lichess.
+- Courses: a trainer writes lessons, lines, exercises and questions, and gives a course to one student in an encrypted file that opens on their computer only, or to everyone with Mujrim.
+- Engines: eight come along. Six run the official network of Stockfish, Reckless, Viridithas, Obsidian, PlentyChess or Akimbo, Ateed runs its own, and one plays by rules written by hand. They speak UCI and work in other chess programs.
+- Strength of Ateed in our own matches, in Elo: Stockfish 19 −71 ± 12, Reckless −38 ± 10, PlentyChess 8 −20 ± 12, Obsidian 16 +8 ± 11. These are no official ratings.
+- Automation: everything in the app is a command that takes JSON and answers with JSON. `mujrim-tooling agent list` names them, `describe` shows the schema of one, `call` runs it. No window opens for it.
+- Privacy: games stay on the computer. Nothing is sent anywhere.
+
+## Guides
+
+- [Install](https://mujrim.cc/install.html): every system, updating and removing
+- [Questions and answers](https://mujrim.cc/faq.html): price, offline use, games, engines, signs
+- [Engines](https://mujrim.cc/engines.html): what each one is, how Ateed works, results
+- [Automation](https://mujrim.cc/automation.html): the commands for scripts and agents
+- [Lichess](https://mujrim.cc/lichess.html): playing with your own account, bots, and chess servers such as FICS
+- [Courses](https://mujrim.cc/courses.html): writing them, and giving each to one student or to everyone
+- [Building](https://mujrim.cc/building.html): from the source, and the checks
+- [Training](https://mujrim.cc/training.html): training the Ateed network on a graphics card
+- [All guides in one file](https://mujrim.cc/llms-full.txt): as plain Markdown
+
+## Project
+
+- [Source code](https://github.com/theHamdiz/mujrim)
+- [Releases](https://github.com/theHamdiz/mujrim/releases)
+- [Report something](https://github.com/theHamdiz/mujrim/issues/new/choose)
+- [Helping with Mujrim](https://github.com/theHamdiz/mujrim/blob/main/CONTRIBUTING.md)
+- [How to cite it](https://github.com/theHamdiz/mujrim/blob/main/CITATION.cff)

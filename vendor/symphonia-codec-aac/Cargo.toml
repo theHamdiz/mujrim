@@ -1,0 +1,20 @@
+[package]
+edition = "2021"
+rust-version = "1.96"
+name = "symphonia-codec-aac"
+version = "0.5.5"
+publish = false
+description = "The AAC decoder of Symphonia 0.5.5, changed to refuse damaged frames that made it panic"
+license = "MPL-2.0"
+repository = "https://github.com/pdeljanov/Symphonia"
+
+[dependencies]
+lazy_static = "1.4"
+log = "0.4"
+symphonia-core = "0.5.5"
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

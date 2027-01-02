@@ -1,0 +1,172 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v1.0.0). Leave empty to dry-run package only."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_LTO: fat
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 1
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: 3
+  CARGO_PROFILE_RELEASE_PANIC: abort
+  CARGO_PROFILE_RELEASE_STRIP: "true"
+  CARGO_PROFILE_RELEASE_DEBUG: 0
+  CARGO_PROFILE_RELEASE_INCREMENTAL: "false"
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && (inputs.tag != '' && inputs.tag || format('dryrun-{0}', github.sha)) || github.ref_name }}
+
+jobs:
+  # The app, every engine and the tools, built on the system they are for.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, target: aarch64-apple-darwin, name: macOS Apple Silicon }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, name: macOS Intel }
+          # The oldest system still offered, so that the programs run on older ones too.
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, name: Linux x86_64 }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, name: Linux ARM64 }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, name: Windows x86_64 }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, name: Windows ARM64 }
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install what the app needs to build on Linux
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/linux-gui-deps
+
+      - uses: ./.github/actions/fetch-nnue
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: llvm-tools
+
+
+      # Also starts every program of the package and lets every engine find a move.
+      - name: Build and pack
+        shell: bash
+        run: scripts/package.sh --archive "mujrim-${RELEASE_TAG}-${{ matrix.target }}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            target/package/*.tar.gz
+            target/package/*.zip
+          if-no-files-found: error
+
+  engines:
+    uses: ./.github/workflows/engines.yml
+    with:
+      version: ${{ github.event_name == 'workflow_dispatch' && (inputs.tag != '' && inputs.tag || format('dryrun-{0}', github.sha)) || github.ref_name }}
+
+  # One app for Intel and Apple processors.
+  macos-universal:
+    needs: build
+    runs-on: macos-latest
+    name: macOS universal
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*-apple-darwin"
+          path: artifacts
+
+      - name: Join the two packages
+        run: |
+          package() { printf 'artifacts/%s/mujrim-%s-%s.tar.gz' "$1" "$RELEASE_TAG" "$1"; }
+          scripts/package-macos-universal.sh "$(package aarch64-apple-darwin)" \
+            "$(package x86_64-apple-darwin)" "mujrim-${RELEASE_TAG}-universal-apple-darwin"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: universal-apple-darwin
+          path: mujrim-*-universal-apple-darwin.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: [build, engines, macos-universal]
+    runs-on: ubuntu-latest
+    name: Publish
+    if: github.event_name == 'push' || inputs.tag != ''
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Write the checksums
+        run: |
+          cd packages
+          sha256sum -- * | tee SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          files: packages/*
+          fail_on_unmatched_files: true
+          body: |
+            On Linux, macOS and FreeBSD:
+
+            ```sh
+            curl -fsSL https://mujrim.cc/install.sh | sh
+            ```
+
+            On Windows, in PowerShell:
+
+            ```powershell
+            irm https://mujrim.cc/install.ps1 | iex
+            ```
+
+            Or take the file for your system, unpack it and start `mujrim-hub` (`Mujrim Hub.app` on a
+            Mac). The engines and their networks are inside.
+
+            | With the app | File ends with |
+            |---|---|
+            | Windows | `x86_64-pc-windows-msvc.zip` |
+            | Windows on ARM | `aarch64-pc-windows-msvc.zip` |
+            | macOS, Apple Silicon | `aarch64-apple-darwin.tar.gz` |
+            | macOS, Intel | `x86_64-apple-darwin.tar.gz` |
+            | macOS, either | `universal-apple-darwin.tar.gz` |
+            | Linux | `x86_64-unknown-linux-gnu.tar.gz` |
+            | Linux on ARM | `aarch64-unknown-linux-gnu.tar.gz` |
+
+            | Engines only | File ends with |
+            |---|---|
+            | Any Linux, also old ones and Alpine | `x86_64-unknown-linux-musl.tar.gz`, `aarch64-unknown-linux-musl.tar.gz` |
+            | Linux, 32-bit Intel and AMD | `i686-unknown-linux-musl.tar.gz` |
+            | Raspberry Pi 2 and newer, 32-bit | `armv7-unknown-linux-musleabihf.tar.gz` |
+            | Raspberry Pi 1 and Zero | `arm-unknown-linux-musleabihf.tar.gz` |
+            | Linux on RISC-V, LoongArch, POWER | `riscv64gc-`, `loongarch64-`, `powerpc64le-unknown-linux-musl.tar.gz` |
+            | FreeBSD | `x86_64-unknown-freebsd.tar.gz`, `aarch64-unknown-freebsd.tar.gz` |
+            | Windows, 32-bit | `i686-pc-windows-gnu.zip` |
+
+            `mujrim-ateed-…` is our own engine alone, for a chess program you have already. Put
+            `| sh -s -- --engine-only` at the end of the first line to install only that.
+            `SHA256SUMS.txt` has the checksums.
+
+            The app is not signed with a paid certificate, so Windows and macOS warn at the first
+            start. On a Mac, allow it in System Settings → Privacy & Security.

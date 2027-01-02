@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Mujrim or Ateed in your work, please cite it like this."
+title: "Mujrim"
+abstract: >-
+  Mujrim is a free chess app for Windows, macOS and Linux, written in Rust. It plays, teaches,
+  reviews games in plain words and prepares for opponents. It brings engines of its own, among
+  them Ateed, which plays with a network trained for the project.
+type: software
+url: "https://mujrim.cc/"
+repository-code: "https://github.com/theHamdiz/mujrim"
+license: MIT
+authors:
+  - given-names: Ahmad
+    family-names: Hamdi
+    alias: theHamdiz
+keywords:
+  - chess
+  - chess engine
+  - chess analysis
+  - NNUE
+  - UCI
+  - Rust

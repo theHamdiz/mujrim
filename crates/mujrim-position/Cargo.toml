@@ -1,0 +1,10 @@
+[package]
+name = "mujrim-position"
+version = "1.0.0"
+edition = "2024"
+build = "build.rs"
+description = "Chess position with fully legal move generation for Mujrim's dedicated engines"
+license = "MIT"
+
+[lints]
+workspace = true

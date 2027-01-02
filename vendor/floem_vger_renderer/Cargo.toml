@@ -1,0 +1,46 @@
+[package]
+edition = "2024"
+rust-version = "1.96"
+name = "floem_vger_renderer"
+version = "0.3.0"
+publish = false
+description = "Floem's default renderer 0.3.0, changed to stand text on whole pixels"
+license = "MIT"
+repository = "https://github.com/lapce/floem"
+
+[lib]
+name = "floem_vger_renderer"
+path = "src/lib.rs"
+
+[dependencies.anyhow]
+version = "1.0"
+
+[dependencies.floem-vger-rs]
+version = "0.4.0"
+package = "floem-vger"
+
+[dependencies.floem_renderer]
+version = "0.3.0"
+
+[dependencies.peniko]
+version = "0.6.0"
+features = ["serde"]
+
+[dependencies.resvg]
+version = "0.51"
+default-features = false
+features = ["text"]
+
+[dependencies.swash]
+version = "0.2.11"
+
+[dependencies.wgpu]
+version = "31.0"
+default-features = false
+features = ["std", "dx12", "gles", "metal", "vulkan", "wgsl"]
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

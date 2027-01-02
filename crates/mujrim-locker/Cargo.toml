@@ -1,0 +1,22 @@
+[package]
+name = "mujrim-locker"
+version = "1.0.0"
+edition = "2024"
+description = "Files that one computer can open and nobody else, signed by who made them"
+license = "MIT"
+
+[lib]
+name = "locker"
+
+[dependencies]
+chacha20poly1305 = { version = "0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast", "zeroize"] }
+getrandom = "0.4.4"
+hkdf = "0.13.0"
+ml-dsa = { version = "0.1.3", default-features = false, features = ["alloc", "zeroize"] }
+sha2 = { workspace = true, features = ["zeroize"] }
+x-wing = { version = "0.1.1", default-features = false, features = ["getrandom", "zeroize"] }
+zeroize = "1.9.2"
+
+[lints]
+workspace = true

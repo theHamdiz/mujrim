@@ -1,0 +1,29 @@
+[package]
+name = "mujrim-lichess"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "A client for Lichess: accounts, games of people and bots"
+license = "MIT"
+
+[lib]
+name = "mujrim_lichess"
+path = "src/lib.rs"
+
+[features]
+# A small Lichess on this computer, for the tests of other crates.
+test-server = []
+
+[dependencies]
+mujrim-protocols = { path = "../mujrim-protocols" }
+types = { package = "mujrim-types", path = "../mujrim-types" }
+rand.workspace = true
+reqwest = { workspace = true, features = ["form", "query"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+# Drives the streams, each on the thread that reads it. reqwest needs it anyway.
+tokio = { version = "1.55", default-features = false, features = ["rt", "net", "time"] }
+
+[lints]
+workspace = true

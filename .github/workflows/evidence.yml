@@ -1,0 +1,44 @@
+# A change of an engine is judged only with enough games behind it. CONTRIBUTING.md says which.
+name: Engine evidence
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  games:
+    name: Enough games
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The rules are those of the branch that the change goes into.
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: What changes, and what is said about it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TEXT: ${{ github.event.pull_request.body }}
+        run: |
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${NUMBER}/files" --jq '.[].filename' >changed.txt
+          printf '%s\n' "${TEXT}" >text.md
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Look for the matches
+        run: cargo run -q -p mujrim-tooling -- evidence --changed changed.txt --text text.md | tee -a "${GITHUB_STEP_SUMMARY}"
+        shell: bash

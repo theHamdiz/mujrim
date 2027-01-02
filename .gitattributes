@@ -1,0 +1,22 @@
+# The same line ends on every system: tests and shells read these files.
+* text=auto eol=lf
+
+# GitHub counts the languages of a repository by size. Mujrim is written in Rust; the rest are
+# helpers, pages, and the work of others.
+*.sh                    linguist-detectable=false
+*.ps1                   linguist-detectable=false
+*.py                    linguist-detectable=false
+*.html                  linguist-detectable=false
+*.css                   linguist-detectable=false
+*.js                    linguist-detectable=false
+*.ts                    linguist-detectable=false
+*.c                     linguist-detectable=false
+*.h                     linguist-detectable=false
+*.inc                   linguist-detectable=false
+*.wgsl                  linguist-detectable=false
+*.rc                    linguist-detectable=false
+*.manifest              linguist-detectable=false
+justfile                linguist-detectable=false
+docs/**                 linguist-documentation
+vendor/**               linguist-vendored
+crates/mujrim-syzygy/fathom/** linguist-vendored

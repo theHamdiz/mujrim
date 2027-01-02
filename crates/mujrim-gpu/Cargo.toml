@@ -1,0 +1,8 @@
+[package]
+name = "mujrim-gpu"
+version = "1.0.0"
+edition = "2024"
+description = "What this computer has: graphics processors, neural processors and memory"
+
+[lints]
+workspace = true

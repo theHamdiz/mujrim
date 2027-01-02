@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_MIN_STACK: "16777216"
+  # Warnings are errors: .cargo/config.toml says so for cargo, and these for the rest.
+  PYTHONWARNINGS: error
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: Linux x86_64
+            fmt: true
+          - os: ubuntu-24.04-arm
+            name: Linux ARM64
+            fmt: false
+          - os: macos-latest
+            name: macOS ARM64
+            fmt: false
+          - os: windows-latest
+            name: Windows x86_64
+            fmt: false
+          - os: windows-11-arm
+            name: Windows ARM64
+            fmt: false
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Linux GUI/build deps (Floem / wgpu / GTK / ALSA)
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/linux-gui-deps
+
+      - uses: ./.github/actions/fetch-nnue
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+
+      - name: Check formatting
+        if: matrix.fmt
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Feature sets of the products and levels of the processor
+        shell: bash
+        run: scripts/check-product-features.sh --processors
+
+      - name: Documentation
+        if: matrix.fmt
+        run: scripts/check-docs.sh
+
+      - name: Test
+        run: cargo test --workspace --no-fail-fast
+
+      # The tests run without special flags. This runs the code for the vector
+      # instructions of the machine as well: AVX2 or AVX-512, NEON with dot products.
+      - name: Test the engines with the instructions of this processor
+        shell: bash
+        env:
+          RUSTFLAGS: -Ctarget-cpu=native
+          CARGO_TARGET_DIR: target/processor
+        run: |
+          cargo test -p mujrim-adapter -p mujrim-position -p mujrim-ateed -p mujrim-reckless \
+            -p mujrim-stockfish -p mujrim-viridithas -p mujrim-obsidian -p mujrim-plentychess \
+            -p mujrim-akimbo -p mujrim-hce -p mujrim-syzygy
+
+      - name: The install script
+        shell: bash
+        run: scripts/test-install.sh
+
+      # The PowerShell that every Windows has.
+      - name: The install script for Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          INSTALL_SHELL: powershell
+        run: scripts/test-install.sh
+
+      - name: Smoke test (UCI handshake)
+        shell: bash
+        run: |
+          cargo build -p mujrim -p mujrim-hce
+          said="$(printf 'uci\nquit\n' | ./target/debug/mujrim --backend hce uci)"
+          printf '%s\n' "$said"
+          grep -q uciok <<<"$said"
+          grep -q 'id name Mujrim HCE' <<<"$said"
+
+  proofs:
+    runs-on: ubuntu-latest
+    name: Kani proofs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/fetch-nnue
+
+      - uses: model-checking/kani-github-action@f838096619a707b0f6b2118cf435eaccfa33e51f # v1.1
+        with:
+          kani-version: "0.69.0"
+          args: -p mujrim-types -p mujrim-hce --lib
+
+  # Every other system and processor, built and tried like a release.
+  engines:
+    uses: ./.github/workflows/engines.yml
+    with:
+      version: ci

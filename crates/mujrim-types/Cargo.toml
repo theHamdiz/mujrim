@@ -1,0 +1,14 @@
+[package]
+name = "mujrim-types"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+description = "Core chess types for the Mujrim engine"
+license = "MIT"
+
+[dependencies]
+position = { package = "mujrim-position", path = "../mujrim-position" }
+variants = { package = "mujrim-variants", path = "../mujrim-variants" }
+
+[lints]
+workspace = true

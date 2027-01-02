@@ -1,0 +1,20 @@
+[package]
+name = "mujrim-trainer"
+version = "1.0.0"
+edition = "2024"
+description = "Training data for the networks of Mujrim: self-play, downloads, decoding and mixing"
+
+[dependencies]
+types = { package = "mujrim-types", path = "../mujrim-types" }
+gpu = { package = "mujrim-gpu", path = "../mujrim-gpu" }
+updater = { package = "mujrim-updater", path = "../mujrim-updater" }
+mujrim-study = { path = "../mujrim-study" }
+position = { package = "mujrim-position", path = "../mujrim-position" }
+reckless = { package = "mujrim-reckless", path = "../mujrim-reckless" }
+flate2.workspace = true
+zstd.workspace = true
+rand.workspace = true
+rayon = "1.12"
+
+[lints]
+workspace = true

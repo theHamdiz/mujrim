@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mujrim Hub, a free chess app with its own engines</title>
+<meta name="description" content="Play, learn, review your games and prepare for the next opponent. A free chess app for Windows, macOS and Linux that works offline and needs no account.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mujrim.cc/">
+<link rel="alternate" type="text/plain" title="Summary for language models" href="llms.txt">
+<link rel="icon" href="site/icon.png">
+<link rel="apple-touch-icon" href="site/icon.png">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mujrim">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mujrim.cc/">
+<meta property="og:title" content="Mujrim Hub, a free chess app with its own engines">
+<meta property="og:description" content="Play, learn, review your games and prepare for the next opponent. No account, no ads, and it works offline.">
+<meta property="og:image" content="https://mujrim.cc/site/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Mujrim: a free chess app with its own engines. A chessboard with the queen on d7 marked as an Omega move.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="site/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<script src="site/board.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://mujrim.cc/#website",
+   "url": "https://mujrim.cc/",
+   "name": "Mujrim",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://mujrim.cc/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mujrim.cc/#author",
+   "name": "Ahmad Hamdi",
+   "url": "https://github.com/theHamdiz"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mujrim.cc/#app",
+   "name": "Mujrim Hub",
+   "alternateName": "Mujrim",
+   "description": "A free chess app with its own engines. Play, learn, review your games and prepare for the next opponent.",
+   "url": "https://mujrim.cc/",
+   "applicationCategory": "GameApplication",
+   "applicationSubCategory": "Chess",
+   "operatingSystem": "Windows, macOS, Linux",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "license": "https://github.com/theHamdiz/mujrim/blob/main/License.md",
+   "downloadUrl": "https://github.com/theHamdiz/mujrim/releases",
+   "installUrl": "https://mujrim.cc/install.html",
+   "softwareHelp": "https://mujrim.cc/faq.html",
+   "image": "https://mujrim.cc/site/share.jpg",
+   "screenshot": [
+    "https://mujrim.cc/pictures/review-dark.webp",
+    "https://mujrim.cc/pictures/analysis-dark.webp",
+    "https://mujrim.cc/pictures/repertoire-dark.webp",
+    "https://mujrim.cc/pictures/opponents-dark.webp",
+    "https://mujrim.cc/pictures/event-dark.webp",
+    "https://mujrim.cc/pictures/boards-dark.webp",
+    "https://mujrim.cc/pictures/courses-dark.webp"
+   ],
+   "featureList": [
+    "Game review in plain words",
+    "Preparation for opponents from Lichess and Chess.com",
+    "Opening courses, gambits and an opening explorer",
+    "Puzzles by theme, opening and rating",
+    "Endings against an engine",
+    "Chess960 and seven chess variants",
+    "Engine tournaments",
+    "Any UCI engine",
+    "Works offline"
+   ],
+   "author": {
+    "@id": "https://mujrim.cc/#author"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://mujrim.cc/#code",
+   "name": "Mujrim",
+   "codeRepository": "https://github.com/theHamdiz/mujrim",
+   "programmingLanguage": "Rust",
+   "license": "https://github.com/theHamdiz/mujrim/blob/main/License.md",
+   "author": {
+    "@id": "https://mujrim.cc/#author"
+   },
+   "targetProduct": {
+    "@id": "https://mujrim.cc/#app"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="site/logo.webp" alt="" width="38" height="38">Mujrim</a>
+    <nav aria-label="Main">
+      <a href="#review">Review</a>
+      <a href="#repertoire">Repertoire</a>
+      <a href="#engines">Engines</a>
+      <a href="install.html">Guides</a>
+      <a href="https://github.com/theHamdiz/mujrim">GitHub</a>
+    </nav>
+    <a class="key small" href="#install">Get Mujrim</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A free chess app with its own engines</h1>
+      <p class="lead">Mujrim Hub lets you play, learn, review your games and prepare for the next opponent. One program for Windows, macOS and Linux. No account, no ads, and it works offline.</p>
+      <div class="keys">
+        <a class="key main" href="#install">Get Mujrim</a>
+        <a class="key" href="https://github.com/theHamdiz/mujrim">See the code</a>
+      </div>
+    </div>
+    <div class="game">
+      <div class="board" role="img" aria-label="A chessboard that replays the end of Anderssen's Evergreen Game, with the verdict of Mujrim on every move"></div>
+      <noscript><img src="pictures/review-dark.webp" alt=""></noscript>
+      <div class="said">
+        <div><b id="verdict">Omega</b><p id="words">Qxd7+ gives the queen for a pawn. A sacrifice that wins, and nothing else does.</p></div>
+        <div class="steps">
+          <button class="key" id="back" aria-label="One move back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="key" id="play" aria-label="Play the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.5v13l10-6.5z"/><path class="rest" d="M9 6v12M15 6v12"/></svg></button>
+          <button class="key" id="next" aria-label="One move on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap split">
+    <div class="head">
+      <h2>A review that explains your moves</h2>
+      <p>Every move gets a verdict and a sentence in plain words. A bad one also names the principle it broke and marks it on the board. Any UCI engine can be the judge.</p>
+      <ul class="signs">
+        <li><img src="site/seals/alpha.svg" alt="" width="46" height="46"><div><b>Alpha</b><span>The only good move, also in defence or in a trade</span></div></li>
+        <li><img src="site/seals/sigma.svg" alt="" width="46" height="46"><div><b>Sigma</b><span>A sacrifice that works, a hard defence, or a trade at the right moment</span></div></li>
+        <li><img src="site/seals/omega.svg" alt="" width="46" height="46"><div><b>Omega</b><span>The only way to win: a sacrifice, or a move that brings zugzwang</span></div></li>
+      </ul>
+    </div>
+    <picture class="shot"><source media="(prefers-color-scheme: light)" srcset="pictures/coach-light.webp"><img src="pictures/coach-dark.webp" width="1600" height="1000" loading="lazy" alt="A review that stands on a blunder. The card beside the board names the better move and the principle that was broken: leave nothing hanging."></picture>
+  </div>
+</section>
+
+<section id="opponents">
+  <div class="wrap split turned">
+    <div class="head">
+      <h2>A plan for your next opponent</h2>
+      <p>Type their name on Lichess or Chess.com. Mujrim reads their public games and tells you which openings they lose, which mistakes they repeat and what to play.</p>
+      <p>Do the same with your own name. Your weak spots become lessons, and your mistakes become puzzles that come back until you solve them.</p>
+    </div>
+    <picture class="shot"><source media="(prefers-color-scheme: light)" srcset="pictures/opponents-light.webp"><img src="pictures/opponents-dark.webp" width="1600" height="1000" loading="lazy" alt="The page Opponents with a numbered plan: which openings to play, which move order to aim for, and what stands out in a hundred games."></picture>
+  </div>
+</section>
+
+<section id="repertoire">
+  <div class="wrap">
+    <div class="split">
+      <div class="head">
+        <h2>An opening repertoire you remember</h2>
+        <p>Seventeen courses, more than 600 gambits and every named opening, with results from rated games on Lichess.</p>
+        <p>Add a line to your own and play it from memory. It comes back just before you forget it.</p>
+      </div>
+      <picture class="shot"><source media="(prefers-color-scheme: light)" srcset="pictures/repertoire-light.webp"><img src="pictures/repertoire-dark.webp" width="1600" height="1000" loading="lazy" alt="The King's Gambit in the repertoire. Numbered arrows show the moves to come, and the variations are listed beside the board."></picture>
+    </div>
+    <ul class="facts">
+      <li><h3>14,534 puzzles</h3><span>By theme, opening and rating, or in a rush against the clock.</span></li>
+      <li><h3>26 endings</h3><span>Played out against an engine, from two rooks to the Lucena position.</span></li>
+      <li><h3>Your own studies</h3><span>Chapters with comments and variations, in the format of Lichess.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="head">
+      <h2>Seven characters to play against</h2>
+      <p class="lead">They all run on Ateed, our own engine, and each wants something else from the game.</p>
+    </div>
+    <ul class="cast">
+      <li><img src="site/characters/ateed.svg" alt="" width="132" height="132"><h3>Ateed</h3><span>Plays the best move</span></li>
+      <li><img src="site/characters/jinn.svg" alt="" width="132" height="132"><h3>Jinn</h3><span>Sets traps</span></li>
+      <li><img src="site/characters/almas.svg" alt="" width="132" height="132"><h3>Almas</h3><span>Offers pieces</span></li>
+      <li><img src="site/characters/shaheen.svg" alt="" width="132" height="132"><h3>Shaheen</h3><span>Hunts your king</span></li>
+      <li><img src="site/characters/salam.svg" alt="" width="132" height="132"><h3>Salam</h3><span>Wants a draw</span></li>
+      <li><img src="site/characters/hala.svg" alt="" width="132" height="132"><h3>Hala</h3><span>Prefers quiet moves</span></li>
+      <li><img src="site/characters/sabik.svg" alt="" width="132" height="132"><h3>Sabik</h3><span>Answers early</span></li>
+    </ul>
+    <p class="games"><b>More than chess:</b> Chess960, Crazyhouse, King of the Hill, Three-check, Antichess, Atomic, Horde and Racing Kings.</p>
+  </div>
+</section>
+
+<section id="engines">
+  <div class="wrap split">
+    <div class="head">
+      <h2>Eight engines, one with our own network</h2>
+      <p>Ateed is ours from the network to the search. Six others run the official network of a strong open engine, and one needs no network.</p>
+      <p>These are our own matches against the official programs: one thread, 5 to 10 seconds a side. They are no official ratings. Ateed is still in training, and Stockfish is the one to beat.</p>
+      <p><a href="engines.html">How the engines work</a></p>
+    </div>
+    <table class="results">
+      <thead><tr><th scope="col">Ateed against</th><th scope="col"></th><th scope="col">Elo</th><th scope="col">Games</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stockfish 19</th><td><div class="bar behind"><i style="--elo:71"></i></div></td><td>−71 ± 12</td><td>600</td></tr>
+        <tr><th scope="row">Reckless</th><td><div class="bar behind"><i style="--elo:38"></i></div></td><td>−38 ± 10</td><td>1000</td></tr>
+        <tr><th scope="row">PlentyChess 8</th><td><div class="bar behind"><i style="--elo:20"></i></div></td><td>−20 ± 12</td><td>800</td></tr>
+        <tr><th scope="row">Obsidian 16</th><td><div class="bar"><i style="--elo:8"></i></div></td><td>+8 ± 11</td><td>800</td></tr>
+        <tr><th scope="row">Akimbo</th><td><div class="bar"><i style="--elo:273"></i></div></td><td>+273 ± 37</td><td>300</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="boards">
+  <div class="wrap split turned">
+    <div class="head">
+      <h2>A board that looks like yours</h2>
+      <p>Wood, marble or glass, ten sets of pieces, nine themes in light and dark, and your own picture behind it all. It dresses up for New Year, Ramadan and both Eids.</p>
+      <p>Share a game as a GIF, a video or a picture. It is drawn with your board.</p>
+    </div>
+    <picture class="shot"><source media="(prefers-color-scheme: light)" srcset="pictures/boards-light.webp"><img src="pictures/boards-dark.webp" width="1600" height="1000" loading="lazy" alt="The Immortal Game on a walnut board, with dunes behind the app."></picture>
+  </div>
+</section>
+
+<section id="install" class="install">
+  <div class="wrap split">
+    <div class="head">
+      <h2>Get Mujrim for your computer</h2>
+      <p>One line finds the newest build for your system and processor, checks it and installs it. Run it again to update.</p>
+      <h3>Linux, macOS and FreeBSD</h3>
+      <pre tabindex="0" aria-label="Command for Linux, macOS and FreeBSD">curl -fsSL https://mujrim.cc/install.sh | sh</pre>
+      <h3>Windows, in PowerShell</h3>
+      <pre tabindex="0" aria-label="Command for Windows">irm https://mujrim.cc/install.ps1 | iex</pre>
+      <div class="keys">
+        <button class="key main" data-copy="curl -fsSL https://mujrim.cc/install.sh | sh" data-windows="irm https://mujrim.cc/install.ps1 | iex">Copy the command</button>
+        <a class="key" href="install.html">Read the install guide</a>
+      </div>
+      <h3>Only the engine</h3>
+      <p>You have a chess program already? This gets Ateed alone: one file with its network inside, and nothing else.</p>
+      <pre tabindex="0" aria-label="Command for the engine alone">curl -fsSL https://mujrim.cc/install.sh | sh -s -- --engine-only</pre>
+      <div class="keys">
+        <button class="key" data-copy="curl -fsSL https://mujrim.cc/install.sh | sh -s -- --engine-only" data-windows="&amp; ([scriptblock]::Create((irm https://mujrim.cc/install.ps1))) -EngineOnly">Copy the command for the engine</button>
+        <a class="key" href="install.html#only-the-engine">On Windows</a>
+      </div>
+      <p>The first release is on its way. Until it is out, the command finds nothing to install.</p>
+    </div>
+    <div class="systems">
+      <h3>It runs on</h3>
+      <dl>
+        <div><dt>Windows</dt><dd>Intel, AMD and ARM</dd></div>
+        <div><dt>macOS</dt><dd>Apple Silicon and Intel</dd></div>
+        <div><dt>Linux</dt><dd>x86-64 and ARM64</dd></div>
+        <div><dt>Engines alone</dt><dd>FreeBSD, Raspberry Pi, RISC-V, LoongArch, POWER and 32-bit Windows</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="sponsors">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your name could stand here</h2>
+      <p class="lead">Sponsors help to keep Mujrim free for everybody. Their name or logo stands on this page, in the README and in the app, with a link.</p>
+      <div class="keys">
+        <a class="key" href="https://github.com/theHamdiz/mujrim/issues/new?template=sponsor.yml">Become a sponsor</a>
+      </div>
+      <p>Sponsors have no say in results, reviews or what Mujrim recommends.</p>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <div class="head">
+      <h2>Support Mujrim</h2>
+      <p class="lead">Mujrim is free. If you enjoy it, you can help it along.</p>
+      <div class="keys">
+        <a class="key" href="https://ko-fi.com/thehamdiz">Buy a coffee on Ko-fi</a>
+        <a class="key" href="https://www.patreon.com/cw/theHamdiz">Join on Patreon</a>
+      </div>
+    </div>
+    <ul class="coins">
+      <li><img src="donate/bitcoin-qr.svg" alt="QR code of the Bitcoin address" width="148" height="148" loading="lazy"><b>Bitcoin (BTC)</b><span>Bitcoin network</span><code>bc1q8awvdhgf9tugta3nmkapxjncupt3fx0uflgdud</code><button class="key small" data-copy="bc1q8awvdhgf9tugta3nmkapxjncupt3fx0uflgdud" aria-label="Copy the Bitcoin address">Copy address</button></li>
+      <li><img src="donate/ethereum-qr.svg" alt="QR code of the Ethereum address" width="148" height="148" loading="lazy"><b>Ethereum (ETH)</b><span>Ethereum network</span><code>0xd28eC8C93Ff7970DB23194Afc42dd140892B33D1</code><button class="key small" data-copy="0xd28eC8C93Ff7970DB23194Afc42dd140892B33D1" aria-label="Copy the Ethereum address">Copy address</button></li>
+      <li><img src="donate/solana-qr.svg" alt="QR code of the Solana address" width="148" height="148" loading="lazy"><b>Solana (SOL)</b><span>Solana network</span><code>7usMyYkaV13DAvK1gbmmA5MwGjeaqHNuJ9yGb4hjBV8Q</code><button class="key small" data-copy="7usMyYkaV13DAvK1gbmmA5MwGjeaqHNuJ9yGb4hjBV8Q" aria-label="Copy the Solana address">Copy address</button></li>
+      <li><img src="donate/bnb-qr.svg" alt="QR code of the BNB address" width="148" height="148" loading="lazy"><b>BNB</b><span>BNB Smart Chain (BEP-20)</span><code>0xd28eC8C93Ff7970DB23194Afc42dd140892B33D1</code><button class="key small" data-copy="0xd28eC8C93Ff7970DB23194Afc42dd140892B33D1" aria-label="Copy the BNB address">Copy address</button></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Guides">
+      <a href="install.html">Install</a>
+      <a href="faq.html">Questions</a>
+      <a href="engines.html">Engines</a>
+      <a href="automation.html">Automation</a>
+      <a href="building.html">Building</a>
+      <a href="training.html">Training</a>
+      <a href="https://github.com/theHamdiz/mujrim">GitHub</a>
+    </nav>
+    <p>Games, puzzles and results come from <a href="https://lichess.org">Lichess</a>. The pieces are by Colin M.L. Burnett, <a href="https://github.com/theHamdiz/mujrim/blob/main/crates/mujrim-hub/assets/pieces/ATTRIBUTION.md">from the same place</a>. The look follows the design language of <a href="https://www.chessigma.com">Chessigma</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

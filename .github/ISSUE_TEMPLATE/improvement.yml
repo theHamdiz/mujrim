@@ -1,0 +1,51 @@
+name: Something could be better
+description: It works, but it is slow to use, unclear or ugly.
+title: "[Better]: "
+labels: ["improvement", "needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Play
+        - Analysis
+        - Review
+        - Puzzles, endings or studies
+        - Repertoire or openings
+        - Opponents
+        - Tournaments
+        - Options or look
+        - Installer or updater
+        - Command line
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How is it now?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: How would it be better?
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

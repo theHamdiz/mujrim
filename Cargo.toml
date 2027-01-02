@@ -1,0 +1,236 @@
+[package]
+name = "mujrim"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ahmad Hamdi Emara"]
+categories = ["games", "game-engines"]
+description = "The first Arabian chess engine written in Rust"
+license = "MIT"
+repository = "https://github.com/theHamdiz/mujrim"
+readme = "README.md"
+
+[workspace]
+members = [
+    "crates/mujrim-bench-ratings",
+    "crates/mujrim-types",
+    "crates/mujrim-adapter",
+    "crates/mujrim-akimbo",
+    "crates/mujrim-position",
+    "crates/mujrim-variants",
+    "crates/mujrim-ateed",
+    "crates/mujrim-distill",
+    "crates/mujrim-hce",
+    "crates/mujrim-reckless",
+    "crates/mujrim-tuner",
+    "crates/mujrim-protocols",
+    "crates/mujrim-hub",
+    "crates/mujrim-updater",
+    "crates/mujrim-viridithas",
+    "crates/mujrim-stockfish",
+    "crates/mujrim-obsidian",
+    "crates/mujrim-plentychess",
+    "crates/mujrim-gpu",
+    "crates/mujrim-lichess",
+    "crates/mujrim-ics",
+    "crates/mujrim-locker",
+    "crates/mujrim-trainer",
+    "crates/mujrim-benchmarker",
+    "crates/mujrim-tooling",
+    "crates/mujrim-study",
+    "crates/mujrim-syzygy",
+    "vendor/floem_style",
+    "vendor/floem_vger",
+    "vendor/floem_vger_renderer",
+    "vendor/symphonia-codec-aac",
+]
+
+# Copies of libraries as they are, which are not held to the lints of this workspace.
+exclude = ["vendor/floem", "vendor/floem_renderer", "vendor/floem_tiny_skia_renderer"]
+
+[workspace.dependencies]
+clap = { version = "4.6.10", default-features = false, features = ["std", "help", "usage", "error-context"] }
+dirs = "7.0"
+flate2 = "1.2"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+libc = "0.2.192"
+rand = { version = "0.10.5", default-features = false, features = ["std", "std_rng", "thread_rng"] }
+# rustls keeps Linux cross/musl builds free of host OpenSSL.
+reqwest = { version = "0.13.6", default-features = false, features = ["json", "blocking", "rustls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+sha2 = { version = "0.11.3", default-features = false }
+toml = "1.2.3"
+zstd = { version = "0.14.6", default-features = false }
+
+[patch.crates-io]
+floem = { path = "vendor/floem" }
+floem_renderer = { path = "vendor/floem_renderer" }
+floem_style = { path = "vendor/floem_style" }
+floem_tiny_skia_renderer = { path = "vendor/floem_tiny_skia_renderer" }
+floem-vger = { path = "vendor/floem_vger" }
+floem_vger_renderer = { path = "vendor/floem_vger_renderer" }
+symphonia-codec-aac = { path = "vendor/symphonia-codec-aac" }
+
+# Warnings are errors, also those that Cargo itself gives (`build.warnings` in `.cargo/config.toml`).
+[workspace.lints.rust]
+warnings = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+# An exception is an `expect`, which fails as soon as there is nothing left to excuse.
+allow_attributes = "deny"
+
+[workspace.lints.rustdoc]
+all = { level = "deny", priority = -1 }
+
+[features]
+default = ["trainer"]
+mimalloc = ["dep:mimalloc"]
+trainer = ["dep:trainer"]
+
+[dependencies]
+clap.workspace = true
+mujrim-benchmarker = { path = "crates/mujrim-benchmarker", default-features = false }
+mujrim-protocols = { path = "crates/mujrim-protocols" }
+mimalloc = { version = "3.7.3", default-features = false, optional = true }
+
+# The short names are those the source uses.
+position = { package = "mujrim-position", path = "crates/mujrim-position" }
+types = { package = "mujrim-types", path = "crates/mujrim-types" }
+trainer = { package = "mujrim-trainer", path = "crates/mujrim-trainer", optional = true }
+
+[dev-dependencies]
+adapter = { package = "mujrim-adapter", path = "crates/mujrim-adapter" }
+hce = { package = "mujrim-hce", path = "crates/mujrim-hce" }
+
+[[test]]
+name = "engine"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
+debug-assertions = false
+overflow-checks = false
+incremental = false
+
+# The app is built small. What paints, decodes and searches keeps its speed.
+[profile.release.package]
+accesskit.opt-level = "s"
+arboard.opt-level = "s"
+aws-lc-rs.opt-level = "s"
+aws-lc-sys.opt-level = "s"
+calloop.opt-level = "s"
+clap_builder.opt-level = "s"
+fontique.opt-level = "s"
+harfrust.opt-level = "s"
+hyper-util.opt-level = "s"
+hyper.opt-level = "s"
+image-webp.opt-level = "s"
+libsqlite3-sys.opt-level = "s"
+moxcms.opt-level = "s"
+mujrim-benchmarker.opt-level = "s"
+mujrim-ics.opt-level = "s"
+mujrim-lichess.opt-level = "s"
+mujrim-protocols.opt-level = "s"
+mujrim-study.opt-level = "s"
+mujrim-hub.opt-level = "s"
+mujrim-updater.opt-level = "s"
+naga.opt-level = "s"
+polling.opt-level = "s"
+quick-xml.opt-level = "s"
+regex-automata.opt-level = "s"
+reqwest.opt-level = "s"
+resvg.opt-level = "s"
+rfd.opt-level = "s"
+rusqlite.opt-level = "s"
+rustls-webpki.opt-level = "s"
+rustls.opt-level = "s"
+sctk-adwaita.opt-level = "s"
+serde.opt-level = "s"
+serde_core.opt-level = "s"
+serde_json.opt-level = "s"
+smithay-client-toolkit.opt-level = "s"
+symphonia-core.opt-level = "s"
+symphonia-metadata.opt-level = "s"
+tar.opt-level = "s"
+tokio.opt-level = "s"
+toml.opt-level = "s"
+toml_parser.opt-level = "s"
+tree_magic_mini.opt-level = "s"
+ttf-parser.opt-level = "s"
+usvg.opt-level = "s"
+wayland-backend.opt-level = "s"
+wayland-client.opt-level = "s"
+wayland-protocols.opt-level = "s"
+wgpu-core.opt-level = "s"
+wgpu-hal.opt-level = "s"
+wgpu.opt-level = "s"
+winit-wayland.opt-level = "s"
+winit-x11.opt-level = "s"
+winit.opt-level = "s"
+x11-dl.opt-level = "s"
+x11rb-protocol.opt-level = "s"
+x11rb.opt-level = "s"
+zbus.opt-level = "s"
+zip.opt-level = "s"
+zune-jpeg.opt-level = "s"
+
+# Optimized tests without the multi-gigabyte fat-LTO test-harness link.
+[profile.release-test]
+inherits = "release"
+lto = false
+codegen-units = 8
+strip = false
+
+# Desktop binaries use thin LTO to retain cross-crate optimization while keeping
+# linker memory below the workstation safety ceiling.
+[profile.desktop-release]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+
+# Backtraces keep their line numbers. Full debug information for every
+# dependency made target/debug more than 50 GB.
+[profile.dev]
+debug = "line-tables-only"
+
+# Optimize dependencies in dev mode so GPU crates run at usable speed
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Without any optimization the unwind tables of the app pass the 16 MB that the linker of macOS
+# can index, and it says so.
+[profile.dev.package.mujrim-hub]
+opt-level = 1
+
+# Their tests walk millions of positions.
+[profile.dev.package.mujrim-akimbo]
+opt-level = 2
+[profile.dev.package.mujrim-reckless]
+opt-level = 2
+[profile.dev.package.mujrim-hce]
+opt-level = 2
+[profile.dev.package.mujrim-ateed]
+opt-level = 2
+[profile.dev.package.mujrim-plentychess]
+opt-level = 2
+[profile.dev.package.mujrim-obsidian]
+opt-level = 2
+[profile.dev.package.mujrim-stockfish]
+opt-level = 2
+[profile.dev.package.mujrim-viridithas]
+opt-level = 2
+[profile.dev.package.mujrim-position]
+opt-level = 2
+[profile.dev.package.mujrim-variants]
+opt-level = 2
+
+[lints]
+workspace = true

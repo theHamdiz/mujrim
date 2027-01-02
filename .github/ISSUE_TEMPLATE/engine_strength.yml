@@ -1,0 +1,80 @@
+name: An idea that makes an engine stronger
+description: A change in search, evaluation, time or training, with a plan to test it.
+title: "[Strength]: "
+labels: ["engine", "strength", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome without a test. A pull request is not: [this is what it needs](https://github.com/theHamdiz/mujrim/blob/main/CONTRIBUTING.md#testing-an-engine).
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Which engine?
+      multiple: true
+      options:
+        - mujrim-ateed
+        - mujrim-hce
+        - mujrim-v60
+        - mujrim-sf
+        - mujrim-obs
+        - mujrim-plenty
+        - mujrim-viri
+        - mujrim-ak
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Search
+        - Move ordering or history
+        - Evaluation or network
+        - Time
+        - Speed
+        - Threads
+        - Endgame tables
+        - Training
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What changes, and why it should help.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What speaks for it so far
+      description: Matches you played, a position where it shows, or a paper. Write "nothing yet" if that is so.
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Where it comes from
+      description: Ideas of other engines are fine when they are named. Their code is not.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who would do it?
+      options:
+        - I would, and I can play the matches
+        - I would, and I need somebody who plays the matches
+        - Somebody else
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an issue about the same thing
+          required: true
+        - label: I agree to the [Code of Conduct](https://github.com/theHamdiz/mujrim/blob/main/CODE_OF_CONDUCT.md)
+          required: true

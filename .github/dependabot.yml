@@ -1,0 +1,19 @@
+# Keeps the actions of the workflows current. Crates are updated by hand, with their
+# documentation read first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    # A new version waits a week, because a tampered one is usually found by then. Security fixes
+    # do not wait.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    labels:
+      - dependencies
